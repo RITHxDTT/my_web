@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Linux Hosted Terminal Hub</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --accent-color: #58a6ff;
+            --terminal-green: #39ff14;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        .terminal-box {
+            background-color: #000000;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 1.5rem;
+            width: 90%;
+            max-width: 650px;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .circle {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background-color: #ff5f56;
+        }
+
+        .yellow {
+            background-color: #ffbd2e;
+        }
+
+        .green {
+            background-color: #27c93f;
+        }
+
+        .command {
+            color: #ffffff;
+        }
+
+        .output {
+            color: var(--terminal-green);
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #30363d;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Deployment Success! 🚀</h1>
+        <div class="subtitle">This page was built locally, managed by Git, and is now served live from Linux.</div>
+    </header>
+
+    <div class="terminal-box">
+        <div class="terminal-header">
+            <div class="circle red"></div>
+            <div class="circle yellow"></div>
+            <div class="circle green"></div>
+        </div>
+        <div>
+            <span class="command">$ curl -I localhost</span>
+            <div class="output">HTTP/1.1 200 OK<br>Server: nginx/linux<br>Content-Type: text/html</div>
+            <span class="command">$ echo "System Status: Fully Operational"</span>
+            <div class="output">System Status: Fully Operational</div>
+        </div>
+    </div>
+
+    <main>
+        <div class="card">
+            <h3>1. Local Workspace</h3>
+            <p>Created HTML, designed layout blocks, and validated structural formatting inside a sandboxed text
+                environment.</p>
+        </div>
+        <div class="card">
+            <h3>2. Git & Versioning</h3>
+            <p>Tracked baseline revisions, committed localized components, and securely pushed source states out to a
+                global repository hierarchy.</p>
+        </div>
+        <div class="card">
+            <h3>3. Production Infrastructure</h3>
+            <p>Provisioned a Linux OS runtime environment. Successfully deployed a persistent web-layer listener
+                optimized to map networking requests straight back to local site files.</p>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Live Web Platform Stack — Powered by Linux
+    </footer>
+
+</body>
+
+</html>
