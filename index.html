@@ -2,182 +2,446 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Linux Hosted Terminal Hub</title>
-    <style>
-        :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --accent-color: #58a6ff;
-            --terminal-green: #39ff14;
-            --text-main: #c9d1d9;
-            --text-muted: #8b949e;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        header {
-            text-align: center;
-            padding: 4rem 2rem 2rem;
-            max-width: 800px;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            margin-bottom: 2rem;
-        }
-
-        .terminal-box {
-            background-color: #000000;
-            border: 1px solid #30363d;
-            border-radius: 6px;
-            padding: 1.5rem;
-            width: 90%;
-            max-width: 650px;
-            font-family: 'Courier New', Courier, monospace;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-            margin-bottom: 3rem;
-        }
-
-        .terminal-header {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 1rem;
-        }
-
-        .circle {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .red {
-            background-color: #ff5f56;
-        }
-
-        .yellow {
-            background-color: #ffbd2e;
-        }
-
-        .green {
-            background-color: #27c93f;
-        }
-
-        .command {
-            color: #ffffff;
-        }
-
-        .output {
-            color: var(--terminal-green);
-            margin-top: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        main {
-            width: 90%;
-            max-width: 1000px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            padding-bottom: 4rem;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid #30363d;
-            border-radius: 8px;
-            padding: 1.5rem;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-color);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: #ffffff;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        footer {
-            margin-top: auto;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid #30363d;
-            width: 100%;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alex Thorne - Creative Systems Developer & Interface Architect. Exploring low-level Linux systems, cloud hosting, and premium front-end engineering.">
+  <meta name="keywords" content="Portfolio, Full-Stack, Linux, Systems Developer, Nginx, Creative UI, Javascript, Rust">
+  <meta name="author" content="Alex Thorne">
+  
+  <!-- OpenGraph Card -->
+  <meta property="og:title" content="Alex Thorne | Systems Developer & UI Architect">
+  <meta property="og:description" content="Explore a premium dual-mode developer portfolio showcasing low-level system design and high-end interactive user interfaces.">
+  <meta property="og:type" content="website">
+  
+  <title>Alex Thorne | Systems Developer & UI Architect</title>
+  
+  <!-- Google Fonts & Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Fixed Dynamic Background -->
+  <canvas id="canvas-particles"></canvas>
 
-    <header>
-        <h1>Deployment Success! 🚀</h1>
-        <div class="subtitle">This page was built locally, managed by Git, and is now served live from Linux.</div>
-    </header>
+  <!-- Interactive Custom Cursor Light -->
+  <div class="cursor-glow" id="mouse-glow"></div>
 
-    <div class="terminal-box">
-        <div class="terminal-header">
-            <div class="circle red"></div>
-            <div class="circle yellow"></div>
-            <div class="circle green"></div>
-        </div>
-        <div>
-            <span class="command">$ curl -I localhost</span>
-            <div class="output">HTTP/1.1 200 OK<br>Server: nginx/linux<br>Content-Type: text/html</div>
-            <span class="command">$ echo "System Status: Fully Operational"</span>
-            <div class="output">System Status: Fully Operational</div>
-        </div>
+  <!-- Sticky Glass Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#home" class="logo" id="nav-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        ALEX<span>.THORNE</span>
+      </a>
+      
+      <button class="nav-toggle" id="menu-toggle-btn" aria-label="Toggle Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      
+      <ul class="nav-menu" id="header-nav-menu">
+        <li><a href="#home" class="nav-link active" id="link-home">Home</a></li>
+        <li><a href="#about" class="nav-link" id="link-about">About</a></li>
+        <li><a href="#projects" class="nav-link" id="link-projects">Projects</a></li>
+        <li><a href="#terminal" class="nav-link" id="link-terminal">Terminal</a></li>
+        <li><a href="#contact" class="nav-link" id="link-contact">Contact</a></li>
+      </ul>
     </div>
+  </header>
 
-    <main>
-        <div class="card">
-            <h3>1. Local Workspace</h3>
-            <p>Created HTML, designed layout blocks, and validated structural formatting inside a sandboxed text
-                environment.</p>
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-element">
+          <h2>Creative Developer &amp; Architect</h2>
+          <h1>I build robust <span class="gradient-text">systems</span> and visual <span class="gradient-text">interfaces.</span></h1>
+          <p>A designer-developer bridge focusing on highly optimized backend applications, Linux server environments, and fluid front-end animations that elevate digital platforms.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" id="btn-explore-projects">
+              Explore Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#terminal" class="btn btn-secondary" id="btn-open-terminal">
+              Launch Terminal
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="10" x2="10" y2="10"></line><line x1="6" y1="14" x2="14" y2="14"></line></svg>
+            </a>
+          </div>
         </div>
-        <div class="card">
-            <h3>2. Git & Versioning</h3>
-            <p>Tracked baseline revisions, committed localized components, and securely pushed source states out to a
-                global repository hierarchy.</p>
-        </div>
-        <div class="card">
-            <h3>3. Production Infrastructure</h3>
-            <p>Provisioned a Linux OS runtime environment. Successfully deployed a persistent web-layer listener
-                optimized to map networking requests straight back to local site files.</p>
-        </div>
-    </main>
 
-    <footer>
-        &copy; 2026 Live Web Platform Stack — Powered by Linux
-    </footer>
+        <div class="hero-visual reveal-element">
+          <div class="terminal-mockup glass">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="terminal-title">host_monitor.sh</div>
+              <div></div>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="terminal-prompt">$</span>
+                <span class="terminal-cmd">curl -s https://api.thorne.dev/status</span>
+              </div>
+              <div class="terminal-out">
+                {<br>
+                &nbsp;&nbsp;"status": "<span class="highlight">operational</span>",<br>
+                &nbsp;&nbsp;"latency": "14ms",<br>
+                &nbsp;&nbsp;"host": "linux-cloud-instance-01",<br>
+                &nbsp;&nbsp;"secure": true,<br>
+                &nbsp;&nbsp;"uptime": "342 days, 11 hours"<br>
+                }
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-prompt">$</span>
+                <span class="terminal-cmd">whoami</span>
+              </div>
+              <div class="terminal-out">
+                Alex Thorne &mdash; Designer, Systems Developer, Tinkerer.
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-prompt">$</span>
+                <span class="terminal-cmd">grep -i load /proc/cpuinfo</span>
+              </div>
+              <div class="terminal-out">
+                system_load_index: <span class="highlight">0.05</span> (Idle/Ready)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- 2. About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-element">
+          <h2 class="section-title">Professional Diagnostics</h2>
+          <p class="section-subtitle">Bridging the gap between reliable server performance and breathtaking visual interfaces.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-info glass reveal-element" style="padding: 2.5rem;">
+            <h3>Profile Summary</h3>
+            <p>I operate at the intersection of infrastructure development and frontend choreography. With years of experience configuring cloud topologies, hosting environments, and writing clean, interactive JS layout frameworks, I specialize in crafting robust apps that load in milliseconds.</p>
+            
+            <nav class="tab-nav" aria-label="About tabs">
+              <button class="tab-btn active" data-tab="tab-experience" id="btn-tab-experience">Experience</button>
+              <button class="tab-btn" data-tab="tab-education" id="btn-tab-education">Education</button>
+              <button class="tab-btn" data-tab="tab-focus" id="btn-tab-focus">Focus Areas</button>
+            </nav>
+
+            <div class="tab-content active" id="tab-experience">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">2024 - PRESENT</div>
+                  <div class="timeline-title">Lead Infrastructure Engineer @ CoreStack</div>
+                  <div class="timeline-desc">Optimizing production networks, orchestrating Docker/Nginx gateways, and designing frontend dashboard UI nodes.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">2022 - 2024</div>
+                  <div class="timeline-title">Full Stack Web Architect @ WebPulse Studio</div>
+                  <div class="timeline-desc">Engineered state-of-the-art interactive websites using clean, vanilla javascript, responsive layouts, and performance auditing tools.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-education">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">2018 - 2022</div>
+                  <div class="timeline-title">B.S. in Computer Science &amp; Engineering</div>
+                  <div class="timeline-desc">Specialized in System Architectures, Networking Protocols, and Database Management Systems.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">2022</div>
+                  <div class="timeline-title">Certified Linux Professional (LFCS)</div>
+                  <div class="timeline-desc">Validating deep knowledge of terminal operations, file systems management, and Nginx proxy routing configuration.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tab-focus">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">SYSTEMS AUTOMATION</div>
+                  <div class="timeline-title">Bash, Python, &amp; Linux System Hooks</div>
+                  <div class="timeline-desc">Writing background scripts that check logs, monitor memory spikes, and route server connections autonomously.</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">ANIMATION MECHANICS</div>
+                  <div class="timeline-title">HTML5 Canvas &amp; High-Frequency Rendering</div>
+                  <div class="timeline-desc">Creating micro-interactions, gravity-based particles, and layout engines running smoothly at 60 FPS.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagnostics glass reveal-element" id="diagnostics-monitor">
+            <h3 class="diagnostics-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              LIVE INSTANCE DAEMON DIAGNOSTICS
+            </h3>
+            <div class="diag-grid">
+              <div class="diag-bar-group">
+                <div class="diag-bar-header">
+                  <span>CPU Core Load</span>
+                  <span class="diag-percentage" id="val-cpu">42%</span>
+                </div>
+                <div class="diag-bar-track">
+                  <div class="diag-bar-fill" data-target="42" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));"></div>
+                </div>
+              </div>
+
+              <div class="diag-bar-group">
+                <div class="diag-bar-header">
+                  <span>Memory Allocations</span>
+                  <span class="diag-percentage" id="val-memory">57%</span>
+                </div>
+                <div class="diag-bar-track">
+                  <div class="diag-bar-fill" data-target="57" style="background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet));"></div>
+                </div>
+              </div>
+
+              <div class="diag-bar-group">
+                <div class="diag-bar-header">
+                  <span>Network Bandwidth</span>
+                  <span class="diag-percentage" id="val-bandwidth">81%</span>
+                </div>
+                <div class="diag-bar-track">
+                  <div class="diag-bar-fill" data-target="81" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="diag-chart-container">
+              <div class="diag-bar-header" style="font-family: var(--font-mono); font-size: 0.75rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.5rem; margin-bottom: 0.5rem; color: var(--text-secondary);">
+                <span>Active Server Stream Log</span>
+                <span>Port 80/443</span>
+              </div>
+              <div class="console-mini" id="console-mini-lines">
+                <div><span class="highlight">[19:42:01]</span> nginx/linux listener initialized successfully</div>
+                <div><span class="highlight">[19:42:05]</span> fetching background metrics... OK</div>
+                <div><span class="highlight">[19:42:10]</span> system health status: 100% operational</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal-element">
+          <h2 class="section-title">Curated Showcase</h2>
+          <p class="section-subtitle">A select look at core architecture designs, network daemons, and premium visual components.</p>
+        </div>
+
+        <div class="project-filters reveal-element" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all" id="filter-all">All Projects</button>
+          <button class="filter-btn" data-filter="systems" id="filter-systems">Systems</button>
+          <button class="filter-btn" data-filter="web" id="filter-web">Web</button>
+          <button class="filter-btn" data-filter="security" id="filter-security">Security</button>
+        </div>
+
+        <div class="projects-grid reveal-element">
+          <!-- Card 1 -->
+          <article class="project-card glass" data-category="systems web" id="card-proj-1">
+            <div class="project-media" style="background-image: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.2)), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23070a13%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 stroke=%22%2306b6d4%22 stroke-width=%221%22 fill=%22none%22 stroke-dasharray=%224 4%22/><line x1=%2210%22 y1=%2250%22 x2=%2290%22 y2=%2250%22 stroke=%22rgba(6, 182, 212, 0.2)%22 stroke-width=%221%22/><line x1=%2250%22 y1=%2210%22 x2=%2250%22 y2=%2290%22 stroke=%22rgba(6, 182, 212, 0.2)%22 stroke-width=%221%22/></svg>');">
+              <div class="project-media-overlay"></div>
+              <div class="project-tech-tags">
+                <span class="tag">Nginx</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">REST API</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Linux Web Orchestrator</h3>
+              <p class="project-desc">A graphical web controller panel that monitors reverse proxy routing states, automates SSL renewals, and displays direct server performance charts.</p>
+              <div class="project-links">
+                <a href="https://github.com" class="project-link" target="_blank" rel="noopener" id="link-proj-1-git">
+                  GitHub
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="#" class="project-link" id="link-proj-1-demo">
+                  Live Demo
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="project-card glass" data-category="systems security" id="card-proj-2">
+            <div class="project-media" style="background-image: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.2)), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23070a13%22/><path d=%22M50 15 L80 30 L80 65 L50 85 L20 65 L20 30 Z%22 stroke=%22%238b5cf6%22 stroke-width=%221%22 fill=%22none%22 stroke-dasharray=%222 2%22/><circle cx=%2250%22 cy=%2250%22 r=%2210%22 fill=%22rgba(139, 92, 246, 0.2)%22/></svg>');">
+              <div class="project-media-overlay"></div>
+              <div class="project-tech-tags">
+                <span class="tag">Rust</span>
+                <span class="tag">Linux iptables</span>
+                <span class="tag">TCP/IP</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Athena Shield Daemon</h3>
+              <p class="project-desc">A low-latency system security shield that parses local system connection logs, analyzes network spikes, and dynamically alters network iptables rules.</p>
+              <div class="project-links">
+                <a href="https://github.com" class="project-link" target="_blank" rel="noopener" id="link-proj-2-git">
+                  GitHub
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="project-card glass" data-category="web" id="card-proj-3">
+            <div class="project-media" style="background-image: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(16, 185, 129, 0.15)), url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23070a13%22/><path d=%22M20 80 Q 50 20, 80 80%22 stroke=%22%2310b981%22 stroke-width=%221.5%22 fill=%22none%22/><circle cx=%2250%22 cy=%2250%22 r=%223%22 fill=%22%2306b6d4%22/></svg>');">
+              <div class="project-media-overlay"></div>
+              <div class="project-tech-tags">
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">JS Core</span>
+                <span class="tag">CSS variables</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Helios UI Engine</h3>
+              <p class="project-desc">A custom-built graphics client rendering vectors, particle vectors, and relational nodes. Complete hardware acceleration optimization.</p>
+              <div class="project-links">
+                <a href="https://github.com" class="project-link" target="_blank" rel="noopener" id="link-proj-3-git">
+                  GitHub
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="#" class="project-link" id="link-proj-3-demo">
+                  Live Demo
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Terminal Section -->
+    <section id="terminal" class="terminal-section section">
+      <div class="container">
+        <div class="section-header reveal-element">
+          <h2 class="section-title">Terminal Shell Workspace</h2>
+          <p class="section-subtitle">Unleash the command line. An interactive parser directly connected to diagnostic logs.</p>
+        </div>
+        
+        <div class="terminal-wrapper reveal-element">
+          <div class="terminal-container">
+            <div class="terminal-header-main">
+              <div class="terminal-controls">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); margin-left: 0.5rem;">bash - guest@portfolio:~</span>
+              </div>
+              <div class="terminal-tab-btn">ACTIVE</div>
+            </div>
+            
+            <div class="terminal-console-output" id="terminal-console-output">
+              <div class="terminal-welcome">
+                <span style="color: var(--accent-cyan); font-weight: bold; font-family: var(--font-title); font-size: 1.1rem;">Alex Thorne CLI Portal (v1.0.2)</span><br><br>
+                Type <span class="highlight">'help'</span> to view system utilities.<br>
+                Toggle the network particle cloud graphics anytime using the <span class="highlight">'theme'</span> command.
+              </div>
+            </div>
+            
+            <div class="terminal-cli-input">
+              <span class="terminal-cli-prompt">guest@portfolio:~$</span>
+              <input type="text" class="terminal-cli-field" id="terminal-cli-field" placeholder="type a command..." autocomplete="off" spellcheck="false" aria-label="Terminal CLI input text field">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal-element">
+          <h2 class="section-title">Communicate Connection</h2>
+          <p class="section-subtitle">Let's discuss core database integration, responsive front-ends, or secure network setups.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card glass reveal-element" id="contact-details-card">
+            <h3>Direct Interfaces</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Feel free to reach out for project proposals, system consulting, or portfolio designs.</p>
+            
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div class="contact-info-text">
+                  <h4>Email</h4>
+                  <p>hello@example.com</p>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="contact-info-text">
+                  <h4>Location</h4>
+                  <p>San Francisco, CA</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-pane glass reveal-element" id="contact-form-pane">
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">IDENTITY / NAME</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Identify yourself..." required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">ROUTING / EMAIL</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="your@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">MESSAGE PAYLOAD</label>
+                <textarea id="contact-message" class="form-control" placeholder="Write your message packet details here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="btn-submit-message" style="width: 100%; justify-content: center;">
+                Transmit Message Packet
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+
+              <div class="form-status" id="form-status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="#home" class="footer-logo" id="footer-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        ALEX<span>.THORNE</span>
+      </a>
+      <div class="footer-copy">
+        &copy; 2026 Alex Thorne &mdash; Premium Portfolio Space. Fully Operational Local Host.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script logic -->
+  <script src="app.js"></script>
 </body>
 
 </html>
